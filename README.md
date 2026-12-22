@@ -2,196 +2,75 @@
 
 <div align="center">
 
-[![Language](https://img.shields.io/badge/Language-C%2B%2B%20%2F%20Arduino-00599C)]()
-[![Hardware](https://img.shields.io/badge/Hardware-Arduino_Mega-red)]()
-[![Electronics](https://img.shields.io/badge/Electronics-Circuit_Design-yellow)]()
+![C++](https://img.shields.io/badge/Language-C%2B%2B%20%2F%20Arduino-00599C?style=for-the-badge&logo=arduino&logoColor=white)
+![Hardware](https://img.shields.io/badge/Hardware-Arduino_Mega_2560-10B981?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)
 
-<br/>
-
-[🇺🇸 English Version](#-english-version) | [🇫🇷 Version Française](#-version-française)
+[🇺🇸 English](#-english) · [🇫🇷 Français](#-français)
 
 </div>
 
 ---
 
-# 🇺🇸 English Version
+## 🇺🇸 English
 
-## 📝 Overview
+### Overview
+A custom-built electronic **Whac-A-Mole (*Tape-Taupe*)** arcade game developed in **C++ on Arduino Mega 2560**, combining embedded firmware engineering and electronic circuit assembly.
 
-A custom-built electronic version of the famous **Whac-A-Mole** game.
+- **Context:** University Engineering Project (L2 Computer Science)
+- **Co-author:** Built with **Titouan Dufraigne** (Hardware & Software)
 
-This project was fully designed and developed in **C++ using Arduino microcontrollers**, combining embedded programming and electronic circuit design.
+### Key Features
+- **Real-time arcade responsiveness** — Non-blocking `millis()` timing window with software debouncing.
+- **Live I2C LCD telemetry** — Displays score, active prompts, and round feedback in real time.
+- **Audio feedback** — Distinct active buzzer tones for hits, misses, and trap warnings.
+- **Trap events & progressive difficulty** — 20% trap chance (player must hold back) and shrinking reaction windows as score rises.
 
-The system features:
+### Hardware Specifications
 
-- 🎮 Real-time interaction  
-- 📟 Live LCD display (score & timer)  
-- 🔊 Audio feedback via buzzer  
-- 📈 Progressive difficulty with special "trap" events  
+| Component | Details |
+| :--- | :--- |
+| **Microcontroller** | Arduino Mega 2560 |
+| **Inputs** | 6 × Arcade Push Buttons (wired with pull-down resistors) |
+| **Visual Outputs** | 6 × Target LEDs + 16×2 I2C LCD (`0x27`) |
+| **Audio Output** | Active Buzzer (Pin `7`) |
 
-**Context:** Engineering Project (L2 Level)  
-**Role:** Co-creator (Hardware & Software) with Titouan D.
+### Prototype & Gallery
 
----
+| Circuit Wiring | Final Build | Logic Flow |
+| :---: | :---: | :---: |
+| ![Circuit](tt/cablage.png) | ![Casing](tt/BoiteFinale.png) | ![Organigram](tt/Organigram.png) |
+| *Electronic wiring and pull-down logic* | *Assembled arcade casing* | *Firmware flowchart* |
 
-## ⚙️ Technical Specifications
-
-### 🧠 Microcontroller
-- **Arduino Mega 2560**
-
-### 🎛️ Inputs
-- 6 × Arcade Push Buttons  
-- Wired using **Pull-down resistors**
-
-### 💡 Outputs
-- 6 × LEDs (visual signals)
-- **I2C LCD Screen** (score & timer display)
-- **Active Buzzer** (audio feedback)
-
-### 🧮 Game Logic
-- Randomized mole generation
-- Non-blocking timing system
-- “Trap” events (penalty if wrong button is pressed)
-- Progressive difficulty scaling
+### Build & Upload
+1. Open `GameCode.ino` in the **Arduino IDE**.
+2. Install the `LiquidCrystal_I2C` library via the Library Manager.
+3. Select **Board → Arduino Mega or Mega 2560** and adjust `PIN_BOUTONS` / `PIN_LEDS` if your wiring differs.
+4. Compile and upload.
 
 ---
 
-## 📸 Prototype & Gallery
+## 🇫🇷 Français
 
-| Circuit Logic | Final Build | Code Scheme |
-| :---: | :---: | :--: |
-| ![Circuit](tt/cablage.png) | ![Boitier](tt/BoiteFinale.png) | ![Scheme](tt/Organigram.png) |
-| *Electronic wiring and logic components* | *Fully assembled functional casing* | *Organigram* |
+### Présentation
+Une borne électronique **Tape-Taupe (Whac-A-Mole)** conçue et programmée en **C++ sur Arduino Mega 2560**, mêlant programmation embarquée et câblage électronique.
 
----
+- **Contexte :** Projet d'ingénierie universitaire (Licence 2 Informatique)
+- **Binôme :** Réalisé avec **Titouan Dufraigne** (Matériel & Logiciel)
 
-## 💻 Software Architecture
+### Fonctionnalités Clés
+- **Réactivité temps réel** — Fenêtre de réaction non bloquante via `millis()` avec anti-rebond logiciel.
+- **Affichage LCD I2C** — Score en direct, consignes de manche et retours visuels.
+- **Retour sonore** — Buzzer actif avec tonalités distinctes (succès, échec, alerte piège).
+- **Mode piège & difficulté progressive** — 20 % d'événements pièges (ne pas appuyer) et accélération progressive du rythme.
 
-The program is built around:
-
-- **Non-blocking timing using `millis()`**
-- Arrays to efficiently manage the 6 inputs
-- Event-driven logic
-- Real-time responsiveness without freezing the processor
-
-### 🔎 Example: Non-blocking input listener
-
-```cpp
-// Example: Non-blocking input listener
-bool waitForInput(int btnIndex, int timeout) {
-  unsigned long startTime = millis();
-
-  while (millis() - startTime < timeout) {
-    if (digitalRead(PIN_BOUTONS[btnIndex]) == HIGH) {
-      return true; // Button pressed
-    }
-  }
-
-  return false; // Timeout reached
-}
-```
-
-This approach ensures:
-
-- ✅ The microcontroller remains responsive  
-- ✅ Multiple events can be handled efficiently  
-- ✅ No blocking delays (`delay()`) are used  
+### Compilation & Téléversement
+1. Ouvrir `GameCode.ino` dans l'**Arduino IDE**.
+2. Installer la bibliothèque `LiquidCrystal_I2C` depuis le gestionnaire de bibliothèques.
+3. Sélectionner la carte **Arduino Mega 2560** et vérifier les tableaux `PIN_BOUTONS` / `PIN_LEDS`.
+4. Compiler et téléverser.
 
 ---
 
-# 🇫🇷 Version Française
-
-## 📝 Présentation
-
-Une version électronique personnalisée du célèbre jeu **Tape-Taupe (Whac-A-Mole)**.
-
-Ce projet a été entièrement conçu et développé en **C++ sur microcontrôleur Arduino**, en combinant programmation embarquée et conception électronique.
-
-Le système propose :
-
-- 🎮 Une interaction en temps réel  
-- 📟 Un affichage dynamique sur écran LCD (score & chronomètre)  
-- 🔊 Un retour sonore via buzzer  
-- 📈 Une difficulté progressive avec événements "piège"  
-
-**Contexte :** Projet d’ingénierie (niveau L2)  
-**Rôle :** Co-créateur (Matériel & Logiciel) avec Titouan D.
-
----
-
-## ⚙️ Spécifications Techniques
-
-### 🧠 Microcontrôleur
-- **Arduino Mega 2560**
-
-### 🎛️ Entrées
-- 6 × Boutons d’arcade  
-- Câblage avec résistances **Pull-down**
-
-### 💡 Sorties
-- 6 × LEDs (signaux visuels)
-- **Écran LCD I2C** (affichage score & chronomètre)
-- **Buzzer actif** (retour sonore)
-
-### 🧮 Logique du jeu
-- Génération aléatoire des cibles
-- Gestion du temps en non-bloquant
-- Événements “piège” (pénalité si mauvais bouton pressé)
-- Augmentation progressive de la difficulté
-
----
-
-## 💻 Architecture Logicielle
-
-Le programme repose sur :
-
-- L’utilisation de **`millis()`** pour éviter les délais bloquants  
-- Des **tableaux de pins** pour gérer efficacement les 6 entrées  
-- Une logique événementielle  
-- Une gestion temps réel optimisée
-
-### 🔎 Exemple : écoute non-bloquante d’un bouton
-
-```cpp
-// Exemple : écoute non-bloquante d’un bouton
-bool waitForInput(int btnIndex, int timeout) {
-  unsigned long startTime = millis();
-
-  while (millis() - startTime < timeout) {
-    if (digitalRead(PIN_BOUTONS[btnIndex]) == HIGH) {
-      return true; // Bouton pressé
-    }
-  }
-
-  return false; // Temps écoulé
-}
-```
-
-Cette approche permet :
-
-- ✅ De ne pas bloquer le microcontrôleur  
-- ✅ De gérer plusieurs événements simultanément  
-- ✅ D’assurer une réactivité constante  
-
----
-
-## 🚀 Skills Demonstrated / Compétences mises en œuvre
-
-- Embedded Programming (C++ / Arduino)
-- Real-Time System Design
-- Electronic Circuit Design
-- Hardware/Software Integration
-- Debugging (Hardware & Firmware)
-- Functional Prototyping
-
----
-
-## 🏁 Conclusion
-
-This project demonstrates a complete embedded system workflow —  
-from circuit design to firmware development and final product integration.
-
-Ce projet illustre une approche complète d’un système embarqué,  
-de la conception électronique jusqu’à l’intégration logicielle finale.
-
----
+### License
+Distributed under the [MIT License](LICENSE).
